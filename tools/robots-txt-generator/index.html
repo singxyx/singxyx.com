@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Robots.txt Generator — Create a Robots.txt File Online | SingXYX</title>
+  <meta name="description" content="Create a robots.txt file for search and AI crawlers. Choose paths, add a sitemap URL, then copy or download your file free in your browser with simple controls.">
+  <link rel="canonical" href="https://singxyx.com/tools/robots-txt-generator/">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/robots-txt-generator.js" defer></script>
+  <style>
+    .robot-field { margin-top: 20px; }
+    .robot-field textarea { min-height: 120px; resize: vertical; }
+    .robot-checks { display: grid; gap: 8px; margin-top: 8px; }
+    .robot-check { min-height: 44px; display: flex; align-items: center; gap: 11px; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 8px; }
+    .robot-check input { width: 18px; height: 18px; accent-color: var(--color-blue); }
+    .robot-output { min-height: 210px; max-height: 420px; overflow: auto; padding: 16px; border: 1px solid var(--color-border); border-radius: 10px; background: #f6f8fb; color: var(--color-ink); font: 0.92rem/1.65 Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .robot-output[hidden] { display: none; }
+    .robot-output-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .robot-preview-note { margin-top: 12px; color: var(--color-muted); font-size: 0.88rem; }
+    @media (max-width: 380px) { .robot-output-actions .button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">SingXYX</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../index.html">Home</a><a href="../../index.html#tools">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../../index.html#tools">Tools</a><span aria-hidden="true">›</span><span aria-current="page">Robots.txt Generator</span></nav>
+    <section class="tool-hero">
+      <h1>Robots.txt Generator</h1>
+      <p class="hero-copy">A robots.txt file tells search engine crawlers which parts of a website they may request. Place it at the root of your site, such as https://example.com/robots.txt, so crawlers can find your rules before visiting pages.</p>
+    </section>
+
+    <section class="generator-panel" aria-labelledby="generator-title">
+      <div class="panel-heading"><h2 id="generator-title">Build your robots.txt</h2></div>
+      <form id="robots-form" novalidate>
+        <div class="form-field">
+          <label for="website-url">Your website URL <span class="optional">(optional)</span></label>
+          <input id="website-url" name="website-url" type="url" placeholder="https://example.com" aria-describedby="website-url-help">
+          <p id="website-url-help" class="field-help">Used only to build the Sitemap line.</p>
+        </div>
+        <div class="form-field robot-field">
+          <label for="default-rule">Default rule for all crawlers</label>
+          <select id="default-rule" name="default-rule">
+            <option value="allow">Allow all (recommended)</option>
+            <option value="disallow">Disallow all</option>
+          </select>
+        </div>
+        <div class="form-field robot-field">
+          <label for="disallow-paths">Disallow these paths (one per line)</label>
+          <textarea id="disallow-paths" name="disallow-paths" placeholder="/admin/&#10;/login/&#10;/private/" aria-describedby="disallow-help"></textarea>
+          <p id="disallow-help" class="field-help">One path per line, e.g. /admin/ — leave empty to allow everything.</p>
+        </div>
+        <div class="form-field robot-field">
+          <label for="allow-paths">Allow these paths (one per line)</label>
+          <textarea id="allow-paths" name="allow-paths" placeholder="/blog/" aria-describedby="allow-help"></textarea>
+          <p id="allow-help" class="field-help">Only needed if you disallowed a folder above and want to allow one page inside it.</p>
+        </div>
+        <fieldset class="form-field robot-field">
+          <legend><strong>AI crawlers</strong></legend>
+          <div class="robot-checks">
+            <label class="robot-check"><input name="ai-crawler" type="checkbox" value="GPTBot"> <span>Block GPTBot (OpenAI)</span></label>
+            <label class="robot-check"><input name="ai-crawler" type="checkbox" value="CCBot"> <span>Block CCBot (Common Crawl)</span></label>
+            <label class="robot-check"><input name="ai-crawler" type="checkbox" value="Google-Extended"> <span>Block Google-Extended (Google AI training)</span></label>
+            <label class="robot-check"><input name="ai-crawler" type="checkbox" value="ClaudeBot"> <span>Block ClaudeBot (Anthropic)</span></label>
+          </div>
+        </fieldset>
+        <div class="form-field robot-field">
+          <label class="robot-check"><input id="include-sitemap" name="include-sitemap" type="checkbox" checked> <span>Include Sitemap line</span></label>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Generate Robots.txt</button>
+          <button class="button button-secondary" id="clear-button" type="button">Clear</button>
+        </div>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="results" class="results" aria-labelledby="output-heading" hidden>
+        <div class="results-heading"><h2 id="output-heading">Your robots.txt file</h2></div>
+        <pre id="robots-output" class="robot-output" tabindex="0"></pre>
+        <div class="robot-output-actions">
+          <button class="button button-secondary" id="copy-button" type="button">Copy</button>
+          <button class="button button-primary" id="download-button" type="button">Download robots.txt</button>
+        </div>
+        <p class="robot-preview-note">This is what Googlebot will see. Put this file at https://example.com/robots.txt — replace example.com with your own domain.</p>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <article class="guide">
+      <h2>What Is a Robots.txt File?</h2>
+      <p>A robots.txt file is a plain text set of crawl instructions published at the root of a website. A crawler checks this file to learn which URL paths its owner has asked it to avoid. For example, a site at example.com serves the file at https://example.com/robots.txt. The file is public, so do not list secret paths or treat it as a security measure.</p>
+      <p>Robots.txt manages crawling, which is when a bot requests a page. It does not reliably prevent a URL from appearing in search results, and it does not protect a page from visitors. Use sign-in controls for private information. If a page should be kept out of search, use an appropriate noindex instruction on a page crawlers can access or use access controls for private content.</p>
+
+      <h2>How to Create a Robots.txt File</h2>
+      <p>Start with the broad rule you want most crawlers to follow. For a public site, “Allow all” is usually the right default. Add disallow paths only when you have confirmed the exact URL patterns and know that crawling those pages is unnecessary. Enter each path on its own line. A path such as admin/ is normalized to /admin/ by this generator.</p>
+      <p>Use allow paths when a more specific page or directory should remain crawlable despite a broader disallow rule. Robots rules use path matching and precedence rules, so verify the result with a crawler testing tool before relying on a complicated combination. When you enter your website URL, use the canonical HTTPS domain. The generated sitemap line points to that domain’s sitemap.xml file.</p>
+      <p>Save or download the result as a plain text file named exactly robots.txt, with no rich-text formatting. Upload it to the document root for the correct hostname. A subdomain has its own root and its own robots.txt file. After publishing, visit the file URL in a browser and inspect the text to confirm that the server returns the file you intended.</p>
+
+      <h2>Allow and Disallow: What to Block</h2>
+      <p>Disallow rules are useful for crawl spaces that do not help searchers, such as internal search result URLs or repetitive application paths. They are not a replacement for a canonical tag, a noindex directive, or server-side access controls. If a blocked URL has links pointing to it, a search engine might still learn about the URL without crawling its content.</p>
+      <p>Be especially careful with broad rules such as Disallow: /. That pattern asks matching crawlers not to crawl the entire site. It is appropriate for a private test site but can prevent search engines from fetching every public page. Check spelling, capitalization, trailing slashes, and which host serves the rule. Keep an unblocked copy of important CSS and JavaScript resources so a crawler can render pages when needed.</p>
+
+      <h2>Robots.txt and AI Crawlers</h2>
+      <p>This generator can add separate blocks for GPTBot, CCBot, Google-Extended, and ClaudeBot. Each block requests that the named crawler avoid the site. A robots.txt rule is a public request, not a technical barrier. It works only when a crawler chooses to respect it, and it does not control every bot that may collect web content.</p>
+      <p>These crawler names describe different services and policies. Review each provider’s current documentation to understand what a crawler does and which name applies to your goal. Blocking one crawler does not necessarily block every product from the same provider. Make the choice based on the site’s publishing policy, then check the live file to ensure the intended bot-specific block appears.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <h3>Does robots.txt keep private pages out of Google?</h3>
+      <p>No. It asks crawlers not to request matching paths, but the URL may still be discovered. Use authentication for private pages and a suitable noindex approach for pages that should not appear in search.</p>
+      <h3>Where should I upload the file?</h3>
+      <p>Put it in the root directory for the exact hostname, for example https://example.com/robots.txt. Subdomains need their own file.</p>
+      <h3>Can I block all crawlers temporarily?</h3>
+      <p>Yes, for a site that should not be crawled, such as a staging environment. Remove the block before making a public site available for search.</p>
+      <h3>Should I add a Sitemap line?</h3>
+      <p>Add one when your sitemap is available at the generated URL. This line helps crawlers discover its location, but it does not replace submitting a sitemap through webmaster tools.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="../../index.html">SingXYX</a>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="../../index.html">Home</a><a href="../../index.html#tools">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a></nav>
+      <p class="copyright">© 2026 SingXYX. Free SEO tools.</p>
+    </div>
+  </footer>
+</body>
+</html>

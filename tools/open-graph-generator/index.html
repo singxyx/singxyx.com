@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Open Graph Generator — Preview Social Sharing Cards | SingXYX</title>
+  <meta name="description" content="Create Open Graph tags for your website. Preview Facebook and X sharing cards, copy the HTML tags, and share a clear link preview with readers for free online.">
+  <link rel="canonical" href="https://singxyx.com/tools/open-graph-generator/">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/open-graph-generator.js" defer></script>
+  <style>
+    .og-count { min-height: 1.4em; margin: 5px 0 0; color: var(--color-muted); font-size: 0.84rem; }
+    .og-count.over-limit { color: var(--color-red); }
+    .og-preview-section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+    .og-preview-section h2 { margin-bottom: 6px; font-size: 1.45rem; }
+    .og-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; margin-top: 16px; }
+    .og-card { overflow: hidden; border: 1px solid var(--color-border); border-radius: 12px; background: #fff; box-shadow: var(--shadow-card); }
+    .og-image { aspect-ratio: 1.91 / 1; display: grid; place-items: center; overflow: hidden; background: #e8ebf0; color: #626d7d; font-size: 0.92rem; }
+    .og-image img { width: 100%; height: 100%; object-fit: cover; }
+    .og-card-copy { padding: 13px 15px 15px; }
+    .og-domain { margin: 0 0 5px; color: #6b7280; font-size: 0.75rem; text-transform: uppercase; overflow-wrap: anywhere; }
+    .og-card-title { margin: 0 0 4px; color: #172033; font-size: 1.04rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+    .og-card-description { margin: 0; color: #5b6475; font-size: 0.88rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .og-card-kind { margin: 0 0 10px; color: var(--color-muted); font-size: 0.78rem; }
+    .og-test-note { margin: 14px 0 0; color: var(--color-muted); font-size: 0.88rem; }
+    .og-use-note { margin: 12px 0 0; color: var(--color-muted); font-size: 0.9rem; }
+    .og-code-output { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 210px; max-height: 420px; overflow: auto; padding: 16px; border: 1px solid var(--color-border); border-radius: 10px; background: #f6f8fb; color: var(--color-ink); font: 0.88rem/1.6 Consolas, "Courier New", monospace; white-space: pre; }
+    @media (max-width: 720px) { .og-preview-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">SingXYX</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../index.html">Home</a><a href="../../index.html#tools">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../../index.html#tools">Tools</a><span aria-hidden="true">›</span><span aria-current="page">Open Graph Generator</span></nav>
+    <section class="tool-hero">
+      <h1>Open Graph Generator</h1>
+      <p class="hero-copy">Open Graph tags set the title, description, and image shown when a link is shared on Facebook, X, LinkedIn, or WhatsApp. Without them, a shared link may look plain or show details you did not choose.</p>
+    </section>
+
+    <section class="generator-panel" aria-labelledby="generator-title">
+      <div class="panel-heading"><h2 id="generator-title">Create sharing tags</h2></div>
+      <form id="og-form" novalidate>
+        <div class="form-field">
+          <label for="page-title">Page title</label>
+          <input id="page-title" name="page-title" type="text" placeholder="How to Write a Meta Description" required aria-describedby="title-count title-hint">
+          <p id="title-count" class="og-count" aria-live="polite">0 characters</p>
+          <p id="title-hint" class="field-help">Keep it under 60 characters.</p>
+        </div>
+        <div class="form-field robot-field">
+          <label for="page-description">Page description</label>
+          <textarea id="page-description" name="page-description" placeholder="A short, clear summary of the page." required aria-describedby="description-count description-hint"></textarea>
+          <p id="description-count" class="og-count" aria-live="polite">0 characters</p>
+          <p id="description-hint" class="field-help">Keep it under 200 characters.</p>
+        </div>
+        <div class="form-field robot-field">
+          <label for="page-url">Page URL</label>
+          <input id="page-url" name="page-url" type="url" placeholder="https://example.com/blog/meta-description" required>
+        </div>
+        <div class="form-field robot-field">
+          <label for="image-url">Image URL <span class="optional">(optional)</span></label>
+          <input id="image-url" name="image-url" type="url" placeholder="https://example.com/images/cover.jpg" aria-describedby="image-hint">
+          <p id="image-hint" class="field-help">Use a 1200 x 630 image for the best preview.</p>
+        </div>
+        <div class="form-field robot-field">
+          <label for="card-type">Card type</label>
+          <select id="card-type" name="card-type">
+            <option value="summary_large_image">Summary with large image (recommended)</option>
+            <option value="summary">Summary (small image)</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Generate Tags</button>
+          <button class="button button-secondary" id="clear-button" type="button">Clear</button>
+        </div>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="og-preview-section" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Live social card preview</h2>
+        <p class="field-help">Preview updates as you type. Final appearance can vary by platform.</p>
+        <div class="og-preview-grid">
+          <article class="og-card" aria-label="Facebook-style link preview">
+            <div class="og-image"><span data-no-image>No image</span><img data-preview-image alt="" hidden></div>
+            <div class="og-card-copy"><p class="og-domain" data-preview-domain>example.com</p><p class="og-card-title" data-preview-title>Page title</p><p class="og-card-description" data-preview-description>Page description</p></div>
+          </article>
+          <article class="og-card" aria-label="X or Twitter-style link preview">
+            <div class="og-image"><span data-no-image>No image</span><img data-preview-image alt="" hidden></div>
+            <div class="og-card-copy"><p class="og-card-kind" data-preview-kind>Summary with large image</p><p class="og-domain" data-preview-domain>example.com</p><p class="og-card-title" data-preview-title>Page title</p><p class="og-card-description" data-preview-description>Page description</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="results" class="results" aria-labelledby="output-heading" hidden>
+        <div class="results-heading"><h2 id="output-heading">Your Open Graph tags</h2></div>
+        <pre id="og-output" class="og-code-output" tabindex="0"></pre>
+        <div class="schema-output-actions"><button class="button button-secondary" id="copy-button" type="button">Copy Tags</button></div>
+        <p class="og-use-note">Copy the tags, paste them inside the <code>&lt;head&gt;</code> of your page, then test the link with <a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener noreferrer">Facebook Sharing Debugger</a> or <a href="https://cards-dev.twitter.com/validator" target="_blank" rel="noopener noreferrer">X Card Validator</a>.</p>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <article class="guide">
+      <h2>What Are Open Graph Tags?</h2>
+      <p>Open Graph tags are metadata in a page’s HTML head that describe how the page should appear when someone shares its URL. The title and description give the link context, while an image can make the preview easier to notice. Facebook introduced the Open Graph protocol, and other services may read these properties or apply their own rules when building a card.</p>
+      <p>Tags do not change the article itself. They provide a share-specific title, summary, and image that can differ from the search title or the first paragraph. If a tag is missing, a platform may guess from the page, which can produce an awkward or incomplete preview. Enter accurate copy that matches the linked page so people know what they will open.</p>
+
+      <h2>How to Write a Good Social Title and Description</h2>
+      <p>Put the subject first and make the benefit clear. A useful title names what the page covers, such as “A Beginner’s Guide to Choosing Hiking Boots.” Avoid vague wording such as “You Need to See This” because a person scanning a feed cannot tell what the link offers. A title can be more conversational than an SEO title, but it should still accurately represent the page.</p>
+      <p>Use the description to add a detail that the title leaves out. For a guide, mention what it helps the reader do. For a product, state the model or the main differentiator. Keep a clean sentence and remove repeated claims. Character limits are practical guides rather than guarantees, since platforms change their layouts and may trim text differently on different devices.</p>
+      <p>Preview the text with the destination URL in mind. A share card is a promise: if it says a page compares three options, make sure the page actually contains that comparison. Read the title and description together to avoid repeating the same phrase twice.</p>
+
+      <h2>The Right Image Size for Sharing</h2>
+      <p>A 1200 by 630 pixel image is a common landscape size for large social previews. Keep important subjects and text near the center because platforms may crop the image to fit different card shapes. Use a high-quality image with enough contrast to remain legible on a phone. Check that you have permission to publish the image and that its file is publicly available to the platform’s crawler.</p>
+      <p>Use a direct image URL that returns the image itself, not an HTML gallery page. HTTPS is recommended. A private, expired, blocked, or very large image may not appear when a platform fetches it. After publishing, check the preview on more than one screen size because cropping can change.</p>
+
+      <h2>How to Test Your Social Card</h2>
+      <p>Place the generated tags in the head of the exact page you will share, publish the page, then test its public URL with the platform’s sharing debugger or card validator. These tools fetch the live page, so testing a local draft will not show tags that exist only on your computer. If the preview is stale, use the tool’s refresh or scrape option to ask the platform to fetch the current page again.</p>
+      <p>Inspect the fetched title, description, canonical URL, and image. Verify that the image loads directly and that its dimensions are appropriate. Save the tested URL and repeat the check after changing the tags or moving the page. Platforms may cache an earlier result, so a correct page source and a cached card can temporarily differ.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <h3>Do Open Graph tags improve search rankings?</h3>
+      <p>They are intended for social sharing previews, not as a direct ranking signal. Clear previews can help people understand a shared link.</p>
+      <h3>Can I use the same text for Open Graph and SEO metadata?</h3>
+      <p>Yes, if it reads well in both contexts. You can also write a more social title while keeping the page topic consistent.</p>
+      <h3>Why does a platform show an old image?</h3>
+      <p>Sharing services cache fetched pages and images. Refresh the preview with the platform’s debugger after the live page changes.</p>
+      <h3>Will every platform show the same card?</h3>
+      <p>No. Platforms can crop images, truncate text, or prioritize different tags. Test each service you care about.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="../../index.html">SingXYX</a>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="../../index.html">Home</a><a href="../../index.html#tools">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a></nav>
+      <p class="copyright">© 2026 SingXYX. Free SEO tools.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free JSON-LD Schema Generator — FAQ &amp; Article Structured Data | SingXYX</title>
+  <meta name="description" content="Create valid FAQ or Article JSON-LD for your website. Add questions or article details, then copy or download structured data in your browser for free.">
+  <link rel="canonical" href="https://singxyx.com/tools/json-ld-generator/">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/json-ld-generator.js" defer></script>
+  <style>
+    .schema-type-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .schema-type-option { min-height: 48px; display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px; border: 1px solid var(--color-border); border-radius: 9px; }
+    .schema-type-option input { width: 18px; height: 18px; accent-color: var(--color-blue); }
+    .qa-list { display: grid; gap: 14px; }
+    .qa-item { padding: 16px; border: 1px solid var(--color-border); border-radius: 10px; }
+    .qa-item-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .qa-item-heading h3 { margin: 0; font-size: 1rem; }
+    .qa-item .form-field + .form-field { margin-top: 14px; }
+    .qa-remove { min-height: 44px; padding: 7px 11px; border: 1px solid var(--color-border); border-radius: 7px; background: #fff; color: var(--color-ink); font-weight: 700; }
+    .qa-remove:hover { background: var(--color-soft); }
+    .schema-add { margin-top: 12px; }
+    .schema-output { min-height: 240px; max-height: 480px; overflow: auto; padding: 16px; border: 1px solid var(--color-border); border-radius: 10px; background: #f6f8fb; color: var(--color-ink); font: 0.9rem/1.6 Consolas, "Courier New", monospace; white-space: pre; overflow-wrap: normal; }
+    .schema-output[hidden] { display: none; }
+    .schema-output-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+    .schema-test-note { color: var(--color-muted); font-size: 0.88rem; }
+    .schema-test-note a { margin-right: 5px; }
+    .schema-use-note { margin: 14px 0 0; color: var(--color-muted); font-size: 0.9rem; }
+    @media (max-width: 380px) { .schema-output-actions .button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">SingXYX</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../index.html">Home</a><a href="../../index.html#tools">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../../index.html#tools">Tools</a><span aria-hidden="true">›</span><span aria-current="page">JSON-LD Generator</span></nav>
+    <section class="tool-hero">
+      <h1>JSON-LD Schema Generator</h1>
+      <p class="hero-copy">JSON-LD structured data is a block of code added to a web page to help Google understand its content. Depending on the page and current search features, it can make a page eligible for rich results such as FAQ dropdowns.</p>
+    </section>
+
+    <section class="generator-panel" aria-labelledby="generator-title">
+      <div class="panel-heading"><h2 id="generator-title">Create structured data</h2></div>
+      <form id="schema-form" novalidate>
+        <fieldset class="form-field" id="schema-type-field">
+          <legend><strong>Schema type</strong></legend>
+          <div class="schema-type-options">
+            <label class="schema-type-option"><input type="radio" name="schema-type" value="FAQPage" checked> <span>FAQ Page</span></label>
+            <label class="schema-type-option"><input type="radio" name="schema-type" value="Article"> <span>Article</span></label>
+          </div>
+        </fieldset>
+
+        <section id="faq-fields" class="robot-field" aria-labelledby="faq-fields-title">
+          <h3 id="faq-fields-title">Questions and answers</h3>
+          <div id="qa-list" class="qa-list"></div>
+          <button class="button button-secondary schema-add" id="add-question-button" type="button">Add another question</button>
+          <p id="qa-limit-note" class="field-help" hidden>You can add up to 8 question-and-answer pairs.</p>
+        </section>
+
+        <section id="article-fields" class="robot-field" aria-labelledby="article-fields-title" hidden>
+          <h3 id="article-fields-title">Article details</h3>
+          <div class="form-field">
+            <label for="headline">Headline</label>
+            <input id="headline" name="headline" type="text" placeholder="How to Write a Meta Description">
+          </div>
+          <div class="form-field robot-field">
+            <label for="author-name">Author name</label>
+            <input id="author-name" name="author-name" type="text" placeholder="Jane Smith">
+          </div>
+          <div class="form-field robot-field">
+            <label for="date-published">Date published</label>
+            <input id="date-published" name="date-published" type="date">
+          </div>
+          <div class="form-field robot-field">
+            <label for="page-url">Page URL</label>
+            <input id="page-url" name="page-url" type="url" placeholder="https://example.com/blog/meta-description">
+          </div>
+          <div class="form-field robot-field">
+            <label for="article-description">Article description <span class="optional">(optional)</span></label>
+            <textarea id="article-description" name="article-description" placeholder="A short summary of the article."></textarea>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Generate JSON-LD</button>
+          <button class="button button-secondary" id="clear-button" type="button">Clear</button>
+        </div>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="results" class="results" aria-labelledby="output-heading" hidden>
+        <div class="results-heading"><h2 id="output-heading">Your JSON-LD</h2></div>
+        <pre id="schema-output" class="schema-output" tabindex="0"></pre>
+        <div class="schema-output-actions">
+          <button class="button button-secondary" id="copy-button" type="button">Copy JSON-LD</button>
+          <button class="button button-primary" id="download-button" type="button">Download .json</button>
+          <span class="schema-test-note"><a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">Test in Google Rich Results Test</a>Paste the code above into the test to check it is valid.</span>
+        </div>
+        <p class="schema-use-note">Copy the code, paste it inside a <code>&lt;script type="application/ld+json"&gt;</code> tag in the <code>&lt;head&gt;</code> of your page, and test it with Google Rich Results Test.</p>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <article class="guide">
+      <h2>What Is JSON-LD Structured Data?</h2>
+      <p>JSON-LD is a way to describe a page’s meaning using a small block of JSON. The block names a type, such as Article, then adds properties such as a headline or author. It usually sits in a script element in the page head or body. Visitors do not see it as page copy, but search engines can read it when they crawl the page.</p>
+      <p>Structured data helps machines interpret information consistently. It does not guarantee a special search display or improve rankings by itself. Use a type that describes visible, accurate content. The information in the markup should agree with what a visitor can find on the page, including current wording and dates.</p>
+
+      <h2>FAQ Schema: When to Use It</h2>
+      <p>FAQPage markup is for a page that presents questions and answers supplied by the site. Each question should be a real heading or clear label, with its full answer visible on the page. Do not add questions that the page does not answer, hide keyword-heavy answers, or repeat the same question in several ways just to create more markup.</p>
+      <p>Search features and eligibility rules can change. Google currently limits FAQ rich results mostly to well-known, authoritative government and health sites, so most other sites should not expect dropdowns to appear. Valid markup is still a structured description of the page, but check Google’s current guidance before adding it solely for a rich result. The result depends on Google’s policies and discretion.</p>
+
+      <h2>Article Schema: When to Use It</h2>
+      <p>Article markup describes editorial content such as a news story, blog post, or guide. Use the published headline, the credited author name, and the date the page was published. The page URL should identify the canonical article. Add an optional description only when it accurately summarizes the article rather than promising something the article does not cover.</p>
+      <p>Keep the page content and structured data in sync. If an editor changes the headline, author credit, or publication date, update the markup at the same time. Do not use a date picker to invent a publication date. If the page is updated substantially, handle the modified date according to the site’s publishing process and the schema type’s documented fields.</p>
+
+      <h2>How to Add JSON-LD to Your Website</h2>
+      <p>Generate the markup, review every value, and copy it into the HTML for the matching page. Place it in a script element with type application/ld+json. In a content management system, use a structured data field or a template that outputs the code as JSON. Avoid pasting curly quotes or adding extra characters around the JSON. The generated code uses JSON escaping for quotes and line breaks in entered answers.</p>
+      <p>Test the code with Google’s Rich Results Test to check whether Google recognizes supported features. A passing test means the markup can be parsed, not that Google will display a rich result. After publishing, open the page source or use a structured data inspection tool to confirm the live page contains the current code. Recheck after major edits to the content template.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <h3>Can structured data guarantee a rich result?</h3>
+      <p>No. It can establish eligibility for supported features when the markup and page meet guidelines, but Google chooses what to show.</p>
+      <h3>Can I add JSON-LD if the content is not visible?</h3>
+      <p>Markup should describe content that users can find on the page. Hidden or misleading structured data can violate search guidelines.</p>
+      <h3>Does valid JSON mean the page is eligible?</h3>
+      <p>Not by itself. JSON syntax, schema properties, page quality, and current feature rules all matter. Use the Rich Results Test and review the guidelines.</p>
+      <h3>Can I use both FAQ and Article markup?</h3>
+      <p>A page can describe more than one applicable entity, but each type must match its visible content. Keep each block accurate and avoid adding a type just to target a display feature.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="../../index.html">SingXYX</a>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="../../index.html">Home</a><a href="../../index.html#tools">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a></nav>
+      <p class="copyright">© 2026 SingXYX. Free SEO tools.</p>
+    </div>
+  </footer>
+</body>
+</html>

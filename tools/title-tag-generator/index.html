@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Title Tag Generator — Write SEO Titles with SERP Preview | SingXYX</title>
+  <meta name="description" content="Generate five SEO title tags for any page topic. Compare character counts, preview your titles on desktop and mobile, and copy the best option for your page.">
+  <link rel="canonical" href="https://singxyx.com/tools/title-tag-generator/">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/title-tag-generator.js" defer></script>
+  <style>
+    .title-choice { display: block; width: 100%; padding-inline: 8px; text-align: left; font-weight: 400; }
+    .title-choice[aria-pressed="true"] { border-color: var(--color-blue); background: #eaf2ff; }
+    .serp-previews { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-border); }
+    .serp-previews h2 { margin-bottom: 4px; font-size: 1.4rem; }
+    .serp-preview { width: min(100%, 600px); margin-top: 16px; }
+    .serp-preview-mobile { width: min(86%, 320px); }
+    .serp-preview h3 { margin-bottom: 4px; font-size: 0.94rem; }
+    .serp-preview a { display: block; padding-block: 8px; min-height: 44px; font-size: 1.15rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .serp-preview p { margin: 0; color: var(--color-muted); font-size: 0.86rem; }
+    .serp-preview .serp-url { color: var(--color-green); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">SingXYX</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../index.html">Home</a><a href="../../index.html#tools">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../../index.html#tools">Tools</a><span aria-hidden="true">›</span><span aria-current="page">Title Tag Generator</span></nav>
+    <section class="tool-hero">
+      <h1>Title Tag Generator</h1>
+      <p class="hero-copy">A title tag names a web page. Google often uses it as the blue, clickable headline in search results. Aim for 50 to 60 characters so readers can see the main idea before the title runs out of space.</p>
+    </section>
+
+    <section class="generator-panel" aria-labelledby="generator-title">
+      <div class="panel-heading"><h2 id="generator-title">Generate titles</h2></div>
+      <form id="title-form" novalidate>
+        <div class="form-field">
+          <label for="topic">Page topic or keyword</label>
+          <input id="topic" name="topic" type="text" placeholder="best coffee shop in Seattle" required aria-describedby="topic-help">
+          <p id="topic-help" class="field-help">Use a topic of up to 50 characters.</p>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="brand-name">Brand name <span class="optional">(optional)</span></label>
+            <input id="brand-name" name="brand-name" type="text" placeholder="Seattle Coffee Co." aria-describedby="brand-help">
+            <p id="brand-help" class="field-help">Keep the topic and brand to 51 characters combined.</p>
+          </div>
+          <div class="form-field">
+            <label for="tone">Tone</label>
+            <select id="tone" name="tone">
+              <option value="neutral">Neutral</option><option value="friendly">Friendly</option><option value="professional">Professional</option><option value="urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Generate Titles</button>
+          <button class="button button-secondary" id="clear-button" type="button">Clear</button>
+        </div>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+
+      <div id="results" class="results" aria-labelledby="results-title" hidden>
+        <div class="results-heading">
+          <h2 id="results-title">Title ideas</h2>
+          <button class="button button-secondary" id="copy-all-button" type="button">Copy All</button>
+        </div>
+        <div id="variant-list" class="variant-list" aria-label="Choose a title to preview"></div>
+        <p id="copy-status" class="copy-status" role="status"></p>
+
+        <section class="serp-previews" aria-labelledby="preview-title">
+          <h2 id="preview-title">Live SERP Preview</h2>
+          <p class="field-help">Select a title above to compare how it might look in desktop and mobile search results.</p>
+          <div aria-live="polite">
+            <div class="serp-preview">
+              <h3>Desktop</h3>
+              <a data-preview-link href="../../index.html"></a>
+              <p class="serp-url">https://singxyx.com</p>
+              <p>Example description: A short summary of what readers will find on the page.</p>
+            </div>
+            <div class="serp-preview serp-preview-mobile">
+              <h3>Mobile</h3>
+              <a data-preview-link href="../../index.html"></a>
+              <p class="serp-url">https://singxyx.com</p>
+              <p>Example description: A short summary of what readers will find on the page.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <article class="guide">
+      <h2>What Is a Title Tag?</h2>
+      <p>A title tag is the page name set in the HTML <code>&lt;title&gt;</code> element. Browsers display it in the tab, and Google can use it for the clickable headline in search results. The main heading on the page, usually an H1, is a separate element. Keep them about the same subject. A visitor who clicks a result about espresso machine repairs should land on a page that makes those repairs easy to find.</p>
+      <p>In a content management system, look for a field called SEO title or page title. Once published, open the live page and check the browser tab. A site template may append the company name automatically, which can create a repeat if you also type it into the title field.</p>
+
+      <h2>How to Write a Good Title Tag</h2>
+      <p>Start with the exact service, product, or question the page addresses. Add the detail that helps someone choose your result. For a service page, that might be the city or the type of work. For a product page, use the model or size. For an article, name what the reader will learn. A page with practical sizing advice could use “Running Shoe Size Guide for First-Time Buyers”.</p>
+      <p>Read your draft beside the titles of similar pages on your own site. If two could be swapped and still make sense, make each more specific. A category page might say “Men’s Waterproof Hiking Boots”, while a fitting guide might say “How Hiking Boots Should Fit”. Each title sets a different expectation, even though both pages discuss boots.</p>
+      <p>Add the brand at the end if it helps readers recognize the site and leaves room for the subject. Use one separator, such as a pipe. For a page about a local company that relies on name recognition, the brand may deserve more prominence. Check the final title after your publishing system adds any automatic text.</p>
+
+      <h2>Title Tag Length: How Many Characters?</h2>
+      <p>Fifty to sixty characters is a useful editing range. Search results have a limited display width, and different letters take up different amounts of room. A string of wide capital letters can be cut earlier than a longer string of lowercase letters. Screen size also changes how much text can fit. Google can choose a different title based on the content it finds on or about the page.</p>
+      <p>Put the subject and the most important qualifier early. If the last few words were hidden, a reader should still know what your page offers. When a draft is too long, cut redundant adjectives and optional branding before you remove a detail such as the city, model, or intended audience. Keep a strong, clear title even if it falls a few characters short of the target range.</p>
+
+      <h2>Common Mistakes to Avoid</h2>
+      <p>Give important pages their own titles. Using “Services | Company Name” across every service page makes them hard to tell apart. Replace repeated keywords with one useful detail. “Coffee Shop in Seattle Near Pike Place Market” is easier to understand than “Seattle Coffee Shop, Coffee Seattle, Best Coffee”. Use normal capitalization so the words remain easy to scan.</p>
+      <p>Check that the page backs up every promise in the title. Use a number only when the page contains that many items, and use a year only when the information is current for that year. Pick a generated draft that matches your content and revise generic wording to reflect what the page actually covers.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <h3>Can my title tag and H1 be the same?</h3>
+      <p>Yes. Both should describe the same page. The H1 can be longer if readers benefit from more context once they arrive.</p>
+      <h3>Will Google always display my exact title?</h3>
+      <p>No. Google may use other signals, including visible headings. Keep your title and main heading consistent to give it a clear page subject.</p>
+      <h3>Do I need to include my brand in every title?</h3>
+      <p>No. Include it when it adds recognition and leaves room for the unique page topic. Compare both versions in the preview.</p>
+      <h3>Where do I put the finished title?</h3>
+      <p>Paste it into your SEO title field, or place it inside the <code>&lt;title&gt;</code> element within the HTML <code>&lt;head&gt;</code> if you edit the page directly.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="../../index.html">SingXYX</a>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="../../index.html">Home</a><a href="../../index.html#tools">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a></nav>
+      <p class="copyright">© 2026 SingXYX. Free SEO tools.</p>
+    </div>
+  </footer>
+</body>
+</html>

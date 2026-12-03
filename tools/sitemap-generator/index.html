@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Sitemap Generator — Create a Sitemap.xml File | SingXYX</title>
+  <meta name="description" content="Create a sitemap.xml file from your page URLs. Set the update frequency and priority, then copy or download your sitemap for free.">
+  <link rel="canonical" href="https://singxyx.com/tools/sitemap-generator/">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/sitemap-generator.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">SingXYX</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../index.html">Home</a><a href="../../index.html#tools">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../../index.html#tools">Tools</a><span aria-hidden="true">›</span><span aria-current="page">Sitemap Generator</span></nav>
+    <section class="tool-hero">
+      <h1>Sitemap Generator</h1>
+      <p class="hero-copy">Create a sitemap.xml file from your page URLs. Add one full URL per line and choose how often your pages are updated.</p>
+    </section>
+
+    <section class="generator-panel" aria-labelledby="generator-title">
+      <div class="panel-heading"><h2 id="generator-title">Build your sitemap.xml</h2></div>
+      <form id="sitemap-form" novalidate>
+        <div class="form-field">
+          <label for="page-urls">Page URLs</label>
+          <textarea id="page-urls" name="page-urls" rows="10" required placeholder="https://example.com/&#10;https://example.com/about" aria-describedby="page-urls-help"></textarea>
+          <p id="page-urls-help" class="field-help">Enter one full http:// or https:// URL per line. Add 1 to 500 URLs.</p>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="change-frequency">Change frequency</label>
+            <select id="change-frequency" name="change-frequency">
+              <option value="daily">Daily</option>
+              <option value="weekly" selected>Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="priority">Priority</label>
+            <input id="priority" name="priority" type="number" min="0" max="1" step="0.1" value="0.5" required aria-describedby="priority-help">
+            <p id="priority-help" class="field-help">Choose a number from 0.0 to 1.0.</p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Generate Sitemap</button>
+        </div>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="results" class="results" aria-labelledby="output-heading" hidden>
+        <div class="results-heading"><h2 id="output-heading">Your sitemap.xml</h2></div>
+        <pre id="sitemap-output" class="sitemap-output" tabindex="0"></pre>
+        <div class="sitemap-output-actions">
+          <button class="button button-secondary" id="copy-button" type="button">Copy</button>
+          <button class="button button-primary" id="download-button" type="button">Download sitemap.xml</button>
+        </div>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="../../index.html">SingXYX</a>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="../../index.html">Home</a><a href="../../index.html#tools">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a></nav>
+      <p class="copyright">© 2026 SingXYX. Free SEO tools.</p>
+    </div>
+  </footer>
+</body>
+</html>

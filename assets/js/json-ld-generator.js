@@ -111,8 +111,8 @@ function createFaqSchema() {
     }))
     .filter((entry) => entry.question && entry.answer);
 
-  if (entries.length < 2) {
-    throw new Error("Please fill in at least 2 questions and answers.");
+  if (entries.length < 1) {
+    throw new Error("Please fill in at least 1 question and answer.");
   }
 
   return {

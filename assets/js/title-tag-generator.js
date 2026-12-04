@@ -31,6 +31,26 @@ function characterCount(text) {
   return Array.from(text).length;
 }
 
+function selectProductDetail(detail, topic) {
+  const topicWords = new Set(topic.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/gu) || []);
+  const ignoredWords = new Set(["finish", "finished", "holds", "hold", "with", "includes", "including", "features", "feature", "capacity"]);
+  const phrases = detail.split(/[,;|]/u).map((phrase) => phrase.trim()).filter(Boolean);
+
+  for (const phrase of phrases) {
+    const words = phrase.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/gu) || [];
+    if (words.some((word) => topicWords.has(word))) continue;
+
+    const capacity = phrase.match(/\b\d+(?:\.\d+)?\s*(?:oz|ounces?|ml|l|liters?|litres?|cups?)\b/iu);
+    if (capacity) return capacity[0].replace(/\s+/gu, " ");
+
+    const concreteDetail = words.find((word) => !ignoredWords.has(word));
+
+    if (concreteDetail) return concreteDetail;
+  }
+
+  return "";
+}
+
 function createTitles(topic, detail, brand, pageType, tone) {
   const subject = topic[0].toUpperCase() + topic.slice(1);
   const opener = toneOpeners[tone][pageType];
@@ -38,14 +58,37 @@ function createTitles(topic, detail, brand, pageType, tone) {
   const lead = detail ? `${subject} — ${detail}` : subject;
 
   switch (pageType) {
-    case "product":
-      return [
-        lead + brandSuffix,
-        `${opener} ${topic}${detail ? ` — ${detail}` : ""}`,
-        `${subject} | Product Details${brandSuffix}`,
-        `${subject} ${detail ? `(${detail})` : "| Product Overview"}`,
-        `${subject} | Shop This Product`
-      ];
+    case "product": {
+      const selectedDetail = selectProductDetail(detail, topic);
+      const displayDetail = selectedDetail
+        ? selectedDetail[0].toUpperCase() + selectedDetail.slice(1)
+        : "";
+      const titleBase = `${subject}${brandSuffix}`;
+      const endings = selectedDetail
+        ? [
+            ` | Product details for ${displayDetail} items`,
+            ` | ${displayDetail} product overview and details`,
+            ` | Product details and ${displayDetail} overview`,
+            ` | ${displayDetail} details and product overview`,
+            ` | Product info and details: ${displayDetail}`
+          ]
+        : [
+            " | Product details and information",
+            " | Product overview and details",
+            " | Product information for buyers",
+            " | Product details and features",
+            " | Product page: key information"
+          ];
+
+      return endings
+        .map((ending) => titleBase + ending)
+        .filter((title) => {
+          const length = characterCount(title);
+          return length >= minTitleLength && length <= maxTitleLength;
+        })
+        .filter((title, index, titles) => titles.indexOf(title) === index)
+        .slice(0, 5);
+    }
     case "service":
       return [
         lead + brandSuffix,
@@ -191,6 +234,10 @@ form.addEventListener("submit", (event) => {
     return;
   }
   const titles = createTitles(topic, detailInput.value.trim(), brand, pageTypeInput.value, toneInput.value);
+  if (titles.length !== 5) {
+    showInputError(topicInput, "Shorten the topic or brand so five titles can fit within 50–60 characters.");
+    return;
+  }
   renderTitles(titles);
   formMessage.textContent = "Five titles generated.";
 });

@@ -2,6 +2,8 @@
 
 const form = document.querySelector("#generator-form");
 const topicInput = document.querySelector("#topic");
+const pageTypeInput = document.querySelector("#page-type");
+const detailInput = document.querySelector("#key-detail");
 const toneInput = document.querySelector("#tone");
 const urlInput = document.querySelector("#page-url");
 const formMessage = document.querySelector("#form-message");
@@ -12,49 +14,49 @@ const copyAllButton = document.querySelector("#copy-all-button");
 const clearButton = document.querySelector("#clear-button");
 const copyStatus = document.querySelector("#copy-status");
 
-const closings = [
-  "Start exploring today.",
-  "Get started with a clear plan today.",
-  "Find useful answers before you choose.",
-  "Use these tips to move forward with confidence.",
-  "See what matters and choose with confidence.",
-  "Explore the details and plan your next step.",
-  "Get the practical details you need to decide.",
-  "Make your next step clear with helpful guidance.",
-  "Find a clear next step that works for you.",
-  "Use the guide to make a confident choice today."
-];
-
-const patterns = [
-  (topic, tone) => `${tone.open} useful information about "${topic}". Use clear tips to compare options and choose what works for you.`,
-  (topic, tone) => `If you are searching for "${topic}", ${tone.compare.toLowerCase()} key details and make a confident choice.`,
-  (topic, tone) => `${tone.open} this practical guide to "${topic}". Learn what to look for, what to avoid, and how to choose.`,
-  (topic, tone) => `${tone.question} "${topic}"? Get straightforward advice to compare options and plan your next step.`,
-  (topic) => `Get useful information about "${topic}". Review helpful tips, key details, and options suited to your needs.`
-];
-
-const tones = {
-  neutral: { open: "Read", compare: "Compare", question: "Need help with" },
-  friendly: { open: "Explore", compare: "Look at", question: "Looking for" },
-  professional: { open: "Review", compare: "Review", question: "Researching" },
-  urgent: { open: "Use", compare: "Check", question: "Need help finding" }
+const toneOpeners = {
+  neutral: { product: "Explore", service: "Learn about", article: "Read" },
+  friendly: { product: "Take a look at", service: "Find out about", article: "Explore" },
+  professional: { product: "View", service: "Review", article: "Review" },
+  urgent: { product: "Check out", service: "Check the details for", article: "Start with" }
 };
 
-function createDescriptions(topic, tone) {
-  const options = [];
+function sentence(text) {
+  return /[.!?]$/u.test(text) ? text : `${text}.`;
+}
 
-  for (const makePattern of patterns) {
-    const base = makePattern(topic, tone);
-    const candidates = [base, ...closings.map((closing) => `${base} ${closing}`)];
-    const matching = candidates
-      .filter((text) => text.length >= 140 && text.length <= 160)
-      .sort((a, b) => Math.abs(150 - a.length) - Math.abs(150 - b.length));
-    const selected = matching.find((text) => !options.includes(text));
+function createDescriptions(topic, detail, pageType, tone) {
+  const opener = toneOpeners[tone][pageType];
+  const subject = topic[0].toUpperCase() + topic.slice(1);
+  const detailNote = detail ? ` ${sentence(detail[0].toUpperCase() + detail.slice(1))}` : "";
+  const detailPhrase = detail ? ` (${detail})` : "";
 
-    if (selected) options.push(selected);
+  switch (pageType) {
+    case "product":
+      return [
+        `${sentence(`${opener} ${topic}${detailPhrase}`)} See the product details before you decide.`,
+        `${sentence(`Discover ${topic}`)}${detailNote} Take a closer look at the product.`,
+        `${sentence(`${subject}${detailPhrase}`)} Find out more on the product page.`,
+        `Considering ${topic}?${detailNote} View the product details to see if it suits your needs.`,
+        `See the product page for ${topic}${detailPhrase} and review the details before buying.`
+      ];
+    case "service":
+      return [
+        `${sentence(`${opener} ${topic}${detailPhrase}`)} See what the service covers.`,
+        `Looking for ${topic}?${detailNote} Read the service details before you get in touch.`,
+        `${sentence(`${subject}${detailPhrase}`)} See how to take the next step.`,
+        `${sentence(`See the service page for ${topic}`)}${detailNote} Find out what to ask before you decide.`,
+        `Find out more about ${topic}${detailPhrase} and decide whether the service is right for you.`
+      ];
+    default:
+      return [
+        sentence(`${opener} this guide on ${topic}${detailPhrase}`),
+        `${sentence(subject)}${detailNote} Read the article for practical tips.`,
+        `Get practical tips on ${topic}${detailPhrase}, with key points to keep in mind.`,
+        `This article walks through ${topic}${detailPhrase} and covers what to consider.`,
+        `${sentence(`See what to know about ${topic}${detailPhrase}`)} Use this article as a starting point.`
+      ];
   }
-
-  return options;
 }
 
 function estimatePixelWidth(text) {
@@ -65,12 +67,6 @@ function estimatePixelWidth(text) {
 
   context.font = "14px Arial";
   return Math.round(context.measureText(text).width);
-}
-
-function lengthClass(length) {
-  if (length >= 140 && length <= 160) return "length-green";
-  if ((length >= 120 && length <= 139) || (length >= 161 && length <= 170)) return "length-yellow";
-  return "length-red";
 }
 
 function renderDescriptions(descriptions) {
@@ -88,16 +84,18 @@ function renderDescriptions(descriptions) {
     meta.className = "variant-meta";
 
     const count = document.createElement("span");
-    count.textContent = `${description.length} characters`;
+    const length = Array.from(description).length;
+    count.textContent = `${length} characters`;
 
     const width = document.createElement("span");
     width.textContent = `~${estimatePixelWidth(description)}px`;
 
     const indicator = document.createElement("span");
-    indicator.className = `length-indicator ${lengthClass(description.length)}`;
-    indicator.textContent = description.length >= 140 && description.length <= 160
-      ? "Recommended length"
-      : "Outside recommended length";
+    const withinReference = length >= 140 && length <= 160;
+    indicator.className = `length-indicator ${withinReference ? "length-green" : "length-yellow"}`;
+    indicator.textContent = withinReference
+      ? "Within the 140–160 character reference"
+      : `${length < 140 ? "Below" : "Above"} the 140–160 character reference`;
 
     const copyButton = document.createElement("button");
     copyButton.className = "copy-button";
@@ -149,23 +147,19 @@ async function copyText(text, successMessage) {
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const topic = topicInput.value.trim();
+  formMessage.classList.remove("error");
 
   if (!topic) {
+    results.hidden = true;
+    variantList.replaceChildren();
+    copyStatus.textContent = "";
     formMessage.textContent = "Enter a page topic or keyword to continue.";
     formMessage.classList.add("error");
     topicInput.focus();
     return;
   }
 
-  const descriptions = createDescriptions(topic, tones[toneInput.value]);
-  if (descriptions.length < 3) {
-    formMessage.textContent = "We could not fit three natural descriptions into the recommended length. Try a shorter topic phrase.";
-    formMessage.classList.add("error");
-    results.hidden = true;
-    variantList.replaceChildren();
-    return;
-  }
-
+  const descriptions = createDescriptions(topic, detailInput.value.trim(), pageTypeInput.value, toneInput.value);
   formMessage.textContent = "Descriptions are generated in your browser. No information is sent to a server.";
   formMessage.classList.remove("error");
   copyStatus.textContent = "";

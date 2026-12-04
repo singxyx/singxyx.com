@@ -32,9 +32,23 @@
       <div class="panel-heading"><div><p class="eyebrow">Your page, in a few words</p><h2 id="generator-title">Generate descriptions</h2></div></div>
       <form id="generator-form">
         <div class="form-field">
-          <label for="topic">Page topic or keyword</label>
-          <input id="topic" name="topic" type="text" placeholder="best coffee shop in Seattle" maxlength="55" required aria-describedby="topic-help">
-          <p id="topic-help" class="field-help">Use a short phrase that describes the page. Up to 55 characters.</p>
+          <label for="page-type">Page type</label>
+          <select id="page-type" name="page-type">
+            <option value="product">Product</option>
+            <option value="service">Service</option>
+            <option value="article" selected>Article</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="topic">Page topic or keyword</label>
+            <input id="topic" name="topic" type="text" placeholder="handmade ceramic mugs" maxlength="55" required aria-describedby="topic-help">
+            <p id="topic-help" class="field-help">Use a short phrase that describes the page. Up to 55 characters.</p>
+          </div>
+          <div class="form-field">
+            <label for="key-detail">Key detail / selling point <span class="optional">(optional)</span></label>
+            <input id="key-detail" name="key-detail" type="text" placeholder="Dishwasher-safe or same-day pickup">
+          </div>
         </div>
         <div class="form-row">
           <div class="form-field">
@@ -59,9 +73,10 @@
         <div class="results-heading"><div><p class="eyebrow">Review your options</p><h2>Meta description ideas</h2></div><button class="button button-secondary" id="copy-all-button" type="button">Copy All</button></div>
         <p id="result-url" class="field-help result-url" hidden></p>
         <div id="variant-list" class="variant-list"></div>
-        <p class="width-note">Pixel width is an estimate. Google truncates snippets around 920px, depending on the device and characters used.</p>
+        <p class="width-note">The character range is an editing reference. Estimated width uses a sample font. Google may shorten or replace the description.</p>
         <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
       </div>
+      <p class="related-tool"><a href="../title-tag-generator/index.html">Pair your description with a title in the Title Tag Generator</a></p>
     </section>
 
     <article class="guide content-section">

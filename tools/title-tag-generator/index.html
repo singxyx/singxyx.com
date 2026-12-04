@@ -24,22 +24,35 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../../index.html#tools">Tools</a><span aria-hidden="true">›</span><span aria-current="page">Title Tag Generator</span></nav>
     <section class="tool-hero">
       <h1>Title Tag Generator</h1>
-      <p class="hero-copy">A title tag names a web page. Google often uses it as the blue, clickable headline in search results. Aim for 50 to 60 characters so readers can see the main idea before the title runs out of space.</p>
+      <p class="hero-copy">Draft a search title for a product, service, or article. Add a detail that helps readers recognize your page, then preview the title with a meta description.</p>
     </section>
 
     <section class="generator-panel" aria-labelledby="generator-title">
       <div class="panel-heading"><h2 id="generator-title">Generate titles</h2></div>
       <form id="title-form" novalidate>
         <div class="form-field">
+          <label for="page-type">Page type</label>
+          <select id="page-type" name="page-type">
+            <option value="product">Product</option>
+            <option value="service">Service</option>
+            <option value="article" selected>Article</option>
+          </select>
+        </div>
+        <div class="form-row">
+        <div class="form-field">
           <label for="topic">Page topic or keyword</label>
-          <input id="topic" name="topic" type="text" placeholder="best coffee shop in Seattle" required aria-describedby="topic-help">
+          <input id="topic" name="topic" type="text" placeholder="handmade ceramic mugs" required aria-describedby="topic-help">
           <p id="topic-help" class="field-help">Use a topic of up to 50 characters.</p>
+        </div>
+          <div class="form-field">
+            <label for="key-detail">Key detail / selling point <span class="optional">(optional)</span></label>
+            <input id="key-detail" name="key-detail" type="text" placeholder="Dishwasher-safe or same-day pickup">
+          </div>
         </div>
         <div class="form-row">
           <div class="form-field">
             <label for="brand-name">Brand name <span class="optional">(optional)</span></label>
-            <input id="brand-name" name="brand-name" type="text" placeholder="Seattle Coffee Co." aria-describedby="brand-help">
-            <p id="brand-help" class="field-help">Keep the topic and brand to 51 characters combined.</p>
+            <input id="brand-name" name="brand-name" type="text" placeholder="Seattle Coffee Co.">
           </div>
           <div class="form-field">
             <label for="tone">Tone</label>
@@ -65,23 +78,28 @@
 
         <section class="serp-previews" aria-labelledby="preview-title">
           <h2 id="preview-title">Live SERP Preview</h2>
-          <p class="field-help">Select a title above to compare how it might look in desktop and mobile search results.</p>
+          <p class="field-help">Select a title above to preview it with your description. These previews are illustrative. Google may display different text.</p>
+          <div class="form-field serp-description-field">
+            <label for="preview-description">Meta description</label>
+            <textarea id="preview-description" rows="3" placeholder="Type or paste a meta description"></textarea>
+          </div>
           <div aria-live="polite">
             <div class="serp-preview">
               <h3>Desktop</h3>
               <a data-preview-link href="../../index.html"></a>
               <p class="serp-url">https://singxyx.com</p>
-              <p>Example description: A short summary of what readers will find on the page.</p>
+              <p data-preview-description></p>
             </div>
             <div class="serp-preview serp-preview-mobile">
               <h3>Mobile</h3>
               <a data-preview-link href="../../index.html"></a>
               <p class="serp-url">https://singxyx.com</p>
-              <p>Example description: A short summary of what readers will find on the page.</p>
+              <p data-preview-description></p>
             </div>
           </div>
         </section>
       </div>
+      <p class="related-tool"><a href="../meta-description-generator/index.html">Write a description with the Meta Description Generator</a></p>
     </section>
 
     <article class="guide">

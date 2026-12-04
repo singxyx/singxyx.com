@@ -41,14 +41,56 @@ function selectProductDetail(detail, topic) {
     if (words.some((word) => topicWords.has(word))) continue;
 
     const capacity = phrase.match(/\b\d+(?:\.\d+)?\s*(?:oz|ounces?|ml|l|liters?|litres?|cups?)\b/iu);
-    if (capacity) return capacity[0].replace(/\s+/gu, " ");
+    if (capacity) {
+      const value = capacity[0].replace(/\s+/gu, " ");
+      return { title: value, description: `a ${value} capacity` };
+    }
 
     const concreteDetail = words.find((word) => !ignoredWords.has(word));
 
-    if (concreteDetail) return concreteDetail;
+    if (concreteDetail) {
+      const description = /\bfinish\b/iu.test(phrase)
+        ? `a ${phrase}`
+        : concreteDetail === "dishwasher-safe"
+          ? "dishwasher-safe"
+          : concreteDetail;
+      return { title: concreteDetail, description };
+    }
   }
 
   return "";
+}
+
+function createPreviewDescription(topic, detail, pageType) {
+  let candidates;
+
+  if (pageType === "product") {
+    const selectedDetail = selectProductDetail(detail, topic);
+    const feature = selectedDetail ? `, featuring ${selectedDetail.description}` : "";
+    candidates = [
+      `Explore ${topic}${feature}. Review the product details to see whether this style suits your everyday use and preferences.`,
+      `Explore ${topic}${feature}. Review the product details to see whether this style suits your needs and preferences.`,
+      `Explore ${topic}${feature}. Browse the product listing and review its details before deciding whether this style is right for you.`,
+      `Explore ${topic}${feature}. Use the product listing to review its details and see whether this style suits your everyday needs, preferences, and intended use.`
+    ];
+  } else if (pageType === "service") {
+    candidates = [
+      `Explore ${topic}. Review the service details to see what the work covers and whether it suits your needs.`,
+      `Explore ${topic}. Read the service information and decide whether it covers the work you are looking for.`
+    ];
+  } else {
+    candidates = [
+      `Read about ${topic}. This article introduces the subject and offers a starting point for exploring its key details.`,
+      `Read about ${topic}. Use this article as a starting point to understand the subject and decide what to explore next.`
+    ];
+  }
+
+  return candidates.find((description) => {
+    const length = characterCount(description);
+    return length >= 140 && length <= 160;
+  }) || candidates.sort((first, second) => {
+    return Math.abs(150 - characterCount(first)) - Math.abs(150 - characterCount(second));
+  })[0] || `Explore ${topic}. Review the product details to see whether this style suits your needs.`;
 }
 
 function createTitles(topic, detail, brand, pageType, tone) {
@@ -59,7 +101,7 @@ function createTitles(topic, detail, brand, pageType, tone) {
 
   switch (pageType) {
     case "product": {
-      const selectedDetail = selectProductDetail(detail, topic);
+      const selectedDetail = selectProductDetail(detail, topic)?.title;
       const displayDetail = selectedDetail
         ? selectedDetail[0].toUpperCase() + selectedDetail.slice(1)
         : "";
@@ -196,6 +238,8 @@ function clearResults() {
   results.hidden = true;
   variantList.replaceChildren();
   for (const preview of previewLinks) preview.textContent = "";
+  descriptionInput.value = "";
+  updatePreviewDescription();
   copyStatus.textContent = "";
 }
 
@@ -233,6 +277,9 @@ form.addEventListener("submit", (event) => {
     showInputError(brandInput, "Shorten the topic or brand so they total 51 characters or fewer.");
     return;
   }
+  const previewDescription = createPreviewDescription(topic, detailInput.value.trim(), pageTypeInput.value);
+  descriptionInput.value = previewDescription;
+  updatePreviewDescription();
   const titles = createTitles(topic, detailInput.value.trim(), brand, pageTypeInput.value, toneInput.value);
   if (titles.length !== 5) {
     showInputError(topicInput, "Shorten the topic or brand so five titles can fit within 50–60 characters.");
@@ -246,8 +293,6 @@ function updatePreviewDescription() {
   const description = descriptionInput.value.trim();
   for (const preview of previewDescriptions) preview.textContent = description;
 }
-
-descriptionInput.addEventListener("input", updatePreviewDescription);
 
 document.querySelector("#copy-all-button").addEventListener("click", () => {
   const titles = [...variantList.querySelectorAll(".title-choice")].map((choice) => choice.textContent);

@@ -25,6 +25,38 @@ function sentence(text) {
   return /[.!?]$/u.test(text) ? text : `${text}.`;
 }
 
+function selectProductDetails(detail, topic) {
+  const topicWords = new Set(topic.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/gu) || []);
+  const ignoredWords = new Set([
+    "a", "an", "and", "capacity", "feature", "features", "finish", "finished",
+    "for", "from", "has", "have", "holds", "hold", "in", "includes", "including",
+    "is", "made", "of", "the", "with"
+  ]);
+  const selectedDetails = [];
+
+  for (const phrase of detail.split(/[,;|]/u).map((part) => part.trim()).filter(Boolean)) {
+    const capacity = phrase.match(/\b\d+(?:\.\d+)?\s*(?:oz|ounces?|ml|l|liters?|litres?|cups?)\b/iu);
+    if (capacity) {
+      selectedDetails.push(`a ${capacity[0].replace(/\s+/gu, " ")} capacity`);
+      continue;
+    }
+
+    const words = phrase.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/gu) || [];
+    const concreteWord = words.find((word) => !ignoredWords.has(word) && !topicWords.has(word));
+    if (!concreteWord) continue;
+
+    if (concreteWord === "glazed") {
+      selectedDetails.push("a glazed finish");
+    } else if (concreteWord === "dishwasher-safe") {
+      selectedDetails.push("a dishwasher-safe option");
+    } else {
+      selectedDetails.push(concreteWord);
+    }
+  }
+
+  return [...new Set(selectedDetails)];
+}
+
 function createDescriptions(topic, detail, pageType, tone) {
   const opener = toneOpeners[tone][pageType];
   const subject = topic[0].toUpperCase() + topic.slice(1);
@@ -32,14 +64,22 @@ function createDescriptions(topic, detail, pageType, tone) {
   const detailPhrase = detail ? ` (${detail})` : "";
 
   switch (pageType) {
-    case "product":
+    case "product": {
+      const selectedDetails = selectProductDetails(detail, topic);
+      const productDetails = Array.from({ length: 5 }, (_, index) => {
+        return selectedDetails.length
+          ? selectedDetails[index % selectedDetails.length]
+          : "product details";
+      });
+
       return [
-        `${sentence(`${opener} ${topic}${detailPhrase}`)} See the product details before you decide.`,
-        `${sentence(`Discover ${topic}`)}${detailNote} Take a closer look at the product.`,
-        `${sentence(`${subject}${detailPhrase}`)} Find out more on the product page.`,
-        `Considering ${topic}?${detailNote} View the product details to see if it suits your needs.`,
-        `See the product page for ${topic}${detailPhrase} and review the details before buying.`
+        `${opener} ${topic} featuring ${productDetails[0]}. Review the listing and see if this product suits your style, needs, and the way you plan to use it.`,
+        `Discover ${subject} with ${productDetails[1]}. Consider whether this product fits your style and use, and review the listing details first.`,
+        `See ${subject} featuring ${productDetails[2]}. Review the product page to decide whether this item fits your needs and is right for everyday use.`,
+        `Looking at ${topic}? This listing notes ${productDetails[3]}. Review the page details and see whether it suits your preferences and intended use.`,
+        `Find ${subject} featuring ${productDetails[4]}. Compare the product details with your preferences and consider whether this item fits your needs.`
       ];
+    }
     case "service":
       return [
         `${sentence(`${opener} ${topic}${detailPhrase}`)} See what the service covers.`,
